@@ -1,6 +1,6 @@
 package praktikum;
 
-import io.qameta.allure.Step;
+import io.qameta.allure.junit4.DisplayName;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -37,19 +37,19 @@ public class IngredientTest {
     }
 
     @Test
-    @Step("Проверка имени ингредиента")
+    @DisplayName("Проверка имени ингредиента")
     public void checkIngredientName() {
         assertEquals(name, ingredient.getName());
     }
 
     @Test
-    @Step("Проверка цены ингредиента")
+    @DisplayName("Проверка цены ингредиента")
     public void checkIngredientPrice() {
         assertEquals(price, ingredient.getPrice(), 0.001);
     }
 
     @Test
-    @Step("Проверка типа ингредиента")
+    @DisplayName("Проверка типа ингредиента")
     public void checkIngredientType() {
         assertEquals(type, ingredient.getType());
     }

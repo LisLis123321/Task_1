@@ -1,6 +1,6 @@
 package praktikum;
 
-import io.qameta.allure.Step;
+import io.qameta.allure.junit4.DisplayName;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -8,6 +8,7 @@ import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.lenient;
 
 
 @RunWith(MockitoJUnitRunner.class)
@@ -31,7 +32,7 @@ public class BurgerTest {
 
 
     @Test
-    @Step("Проверка: цена бургера равна удвоенной цене булочки")
+    @DisplayName("Проверка: цена бургера равна удвоенной цене булочки")
     public void getPriceShouldReturnDoubleBunPrice() {
         when(bun.getPrice()).thenReturn(50f);
         burger.setBuns(bun);
@@ -40,7 +41,7 @@ public class BurgerTest {
     }
 
     @Test
-    @Step("Проверка: цена бургера складывается из булочки и ингредиентов")
+    @DisplayName("Проверка: цена бургера складывается из булочки и ингредиентов")
     public void getPriceShouldSumBunAndIngredients() {
         when(bun.getPrice()).thenReturn(50f);
         when(ingredient1.getPrice()).thenReturn(20f);
@@ -54,7 +55,7 @@ public class BurgerTest {
     }
 
     @Test
-    @Step("Проверка: чек содержит имя булочки")
+    @DisplayName("Проверка: чек содержит имя булочки")
     public void getReceiptShouldContainBunName() {
         when(bun.getName()).thenReturn("black bun");
         when(bun.getPrice()).thenReturn(100f);
@@ -66,7 +67,7 @@ public class BurgerTest {
     }
 
     @Test
-    @Step("Проверка: чек содержит тип и имя ингредиента")
+    @DisplayName("Проверка: чек содержит тип и имя ингредиента")
     public void getReceiptShouldContainIngredientInfo() {
         when(bun.getName()).thenReturn("white bun");
         when(bun.getPrice()).thenReturn(100f);
@@ -83,8 +84,13 @@ public class BurgerTest {
     }
 
     @Test
-    @Step("Проверка: удаление ингредиента из бургера")
+    @DisplayName("Проверка: удаление ингредиента из бургера")
     public void removeIngredientShouldDeleteElement() {
+        lenient().when(ingredient1.getName()).thenReturn("ingredient1");
+        lenient().when(ingredient1.getPrice()).thenReturn(10f);
+        lenient().when(ingredient2.getName()).thenReturn("ingredient2");
+        lenient().when(ingredient2.getPrice()).thenReturn(20f);
+
         burger.addIngredient(ingredient1);
         burger.addIngredient(ingredient2);
 
@@ -94,8 +100,13 @@ public class BurgerTest {
     }
 
     @Test
-    @Step("Проверка: перемещение ингредиента меняет порядок")
+    @DisplayName("Проверка: перемещение ингредиента меняет порядок")
     public void moveIngredientShouldReorder() {
+        lenient().when(ingredient1.getName()).thenReturn("ingredient1");
+        lenient().when(ingredient1.getPrice()).thenReturn(10f);
+        lenient().when(ingredient2.getName()).thenReturn("ingredient2");
+        lenient().when(ingredient2.getPrice()).thenReturn(20f);
+
         burger.addIngredient(ingredient1); // индекс 0
         burger.addIngredient(ingredient2); // индекс 1
         burger.moveIngredient(1, 0);
@@ -105,7 +116,7 @@ public class BurgerTest {
     }
 
     @Test
-    @Step("Проверка: расчёт цены бургера для разных цен булочки")
+    @DisplayName("Проверка: расчёт цены бургера для разных цен булочки")
     public void getPriceWithDifferentBunPrices() {
         float[] bunPrices = {10f, 50f, 100f, 0f, 999.99f};
 

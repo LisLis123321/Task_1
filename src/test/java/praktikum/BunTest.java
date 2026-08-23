@@ -18,6 +18,7 @@ public class BunTest {
     private final String name;
     private final float price;
     private final Bun bun;
+    private static final float DELTA = 0.001f;
 
     public BunTest(String name, float price) {
         this.name = name;
@@ -43,6 +44,6 @@ public class BunTest {
     @Test
     @Step("Проверка цены булочки")
     public void checkBunPrice() {
-        assertEquals(price, bun.getPrice(), 0.001);
+        assertEquals(price, bun.getPrice(), DELTA);
     }
 }
